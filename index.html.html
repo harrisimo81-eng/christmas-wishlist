@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harris Family Christmas Lists 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(255, 215, 0, 0.8);
+            }
+        }
+        .animate-bounce-gentle {
+            animation: bounce 2s ease-in-out infinite;
+        }
+        .animate-pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        .snowflake {
+            position: absolute;
+            color: white;
+            opacity: 0.7;
+            pointer-events: none;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        const ChristmasWishlist = () => {
+            const [selectedItem, setSelectedItem] = useState(null);
+            const [snowflakes, setSnowflakes] = useState([]);
+            const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+            const [activePerson, setActivePerson] = useState('Dan');
+            const audioRef = useRef(null);
+
+            const wishlists = {
+                Dan: [
+                    {
+                        id: 1,
+                        name: "Intignis Deep Non-Stick Frying Pan with Lid 30cm (Or Similar!)",
+                        category: "Kitchen",
+                        url: "https://www.amazon.co.uk/INTIGNIS%C2%AE-28-Anti-Scratch-Induction-Compatible/dp/B0CQD8Y9J8",
+                        emoji: "🎁",
+                        image: "frying-pan.jpg"
+                    },
+                    {
+                        id: 2,
+                        name: "Coldplay – 'X&Y' Vinyl",
+                        category: "Music",
+                        url: "https://www.amazon.co.uk/Clear-2LP-EcoRecord-VINYL/dp/B0FDGS88BN",
+                        emoji: "🎁",
+                        image: "x&y.jpg"
+                    },
+                    {
+                        id: 3,
+                        name: "Coldplay – 'Viva La Vida' Vinyl",
+                        category: "Music",
+                        url: "https://www.amazon.co.uk/Death-Friends-Clear-EcoRecord-VINYL/dp/B0FDGRFD3L/",
+                        emoji: "🎁",
+                        image: "viva.jpg"
+                    },				
+                    {
+                        id: 4,
+                        name: "London Grammar – 'If You Wait' Vinyl",
+                        category: "Music",
+                        url: "https://www.amazon.co.uk/You-Wait-VINYL-London-Grammar/dp/B00E40I39C",
+                        emoji: "🎁",
+                        image: "if-you-wait.jpg"
+                    },
+                    {
+                        id: 5,
+                        name: "Sam Fender – 'People Watching' Vinyl",
+                        category: "Music",
+                        url: "https://www.amazon.co.uk/People-Watching-VINYL-Sam-Fender/dp/B0DMCKTFJX/",
+                        emoji: "🎁",
+                        image: "sam-fender.jpg"
+                    },
+                    {
+                        id: 6,
+                        name: "Eagles – 'Greatest Hits Volumes 1 & 2' Vinyl",
+                        category: "Music",
+                        url: "https://www.amazon.co.uk/Their-Greatest-Hits-Volumes-VINYL/dp/B072JNS2F3",
+                        emoji: "🎁",
+                        image: "eagles.jpg"
+                    },				
+                    {
+                        id: 7,
+                        name: "Rituals Maharaja d'Or Eau de Parfum",
+                        category: "Fragrance",
+                        url: "https://www.rituals.com/en-gb/travel---maharaja-dor-1110009.html",
+                        emoji: "🎁",
+                        image: "rituals.webp"
+                    },
+                    {
+                        id: 8,
+                        name: "Good-Quality Pepper Mill",
+                        category: "Kitchen",
+                        url: "https://www.amazon.co.uk/s?k=pepper+mill&crid=3P0WPAUWU1VVV&sprefix=pepper+mill%2Caps%2C127&ref=nb_sb_noss_1",
+                        emoji: "🎁",
+                        image: "pepper-mill.jpg"
+                    },
+                    {
+                        id: 9,
+                        name: "Kiehl's Body Fuel All-in-One Energizing Wash",
+                        category: "Body",
+                        url: "https://www.amazon.co.uk/Kiehls-Body-Fuel-Energising-Shampoo/dp/B00VWK6YBQ?ref_=pb_hm_dp&th=1&psc=1",
+                        emoji: "🎁",
+                        image: "kiehls.jpg"
+                    },
+                    {
+                        id: 10,
+                        name: "Slippers Size 8",
+                        category: "Clothing",
+                        url: null,
+                        emoji: "🎁",
+                        image: "slippers.jpg"
+                    },				
+                    {
+                        id: 11,
+                        name: "Dairy Milk",
+                        category: "Treats",
+                        url: null,
+                        emoji: "🎁",
+                        image: "dairy-milk.webp"
+                    }
+                ],
+                Cat: [
+                    {
+                        id: 1,
+                        name: "Rituals Foaming Shower Gels",
+                        category: "Body",
+                        url: "https://www.rituals.com/en-gb/body/bath-shower-products",
+                        emoji: "🎁",
+                        image: "rituals-shower.jpg"
+                    },
+                    {
+                        id: 2,
+                        name: "Rituals Bath Smelly Stuffs",
+                        category: "Body",
+                        url: "https://www.rituals.com/en-gb/body/bath-shower-products/bath-products",
+                        emoji: "🎁",
+                        image: "rituals-bath.webp"
+                    },
+                    {
+                        id: 3,
+                        name: "Cat/Fish Necklace (20 in)",
+                        category: "Jewellery",
+                        url: "https://www.etsy.com/uk/listing/1512561564/black-cat-acrylic-necklace-quirky-cat",
+                        emoji: "🎁",
+                        image: "cat-necklace.avif"
+                    },
+                    {
+                        id: 4,
+                        name: "Sterling Silver Galaxy Star Locket",
+                        category: "Jewellery",
+                        url: "https://www.etsy.com/uk/listing/710514197/personalised-sterling-silver-galaxy-star",
+                        emoji: "🎁",
+                        image: "locket.webp"
+                    },
+                    {
+                        id: 5,
+                        name: "Barry M Touch of Luxe Nail Polish Gift Set",
+                        category: "Beauty",
+                        url: "https://barrym.com/collections/nail-paint-gift-sets/products/touch-of-luxe-nail-paint-gift-set",
+                        emoji: "🎁",
+                        image: "barrym.webp"
+                    },
+                    {
+                        id: 6,
+                        name: "St Eval Candles (Cheaper Elsewhere)",
+                        category: "Home",
+                        url: "https://www.st-eval.com/collections/scented-tin-candles",
+                        emoji: "🎁",
+                        image: "st-eval.webp"
+                    },
+                    {
+                        id: 7,
+                        name: "UpCircle Vouchers",
+                        category: "Beauty",
+                        url: "https://upcirclebeauty.com/products/gift-card",
+                        emoji: "🎁",
+                        image: "upcircle.webp"
+                    },
+                    {
+                        id: 8,
+                        name: "MASSIVE Candle",
+                        category: "Home",
+                        url: "https://direct.asda.com/george/home/candles-home-fragrance/lime-basil-mandarin-extra-large-multiwick-candle/051196705,default,pd.html",
+                        emoji: "🎁",
+                        image: "candle.webp"
+                    },
+                    {
+                        id: 9,
+                        name: "Funky Butter Dish (Doesn't need to be this one)",
+                        category: "Home",
+                        url: "https://www.tkmaxx.com/uk/en/home/kitchen+dining/food-preparation+storage/food-storage+lunch-boxes/navy-floral-butter-dish-500g/p/85950820",
+                        emoji: "🎁",
+                        image: "butter.png"
+                    },
+                    {
+                        id: 10,
+                        name: "Oliver Bonas Stuff",
+                        category: "Home",
+                        url: "https://www.oliverbonas.com/",
+                        emoji: "🎁",
+                        image: "oliver-bonas.avif"
+                    }							
+                ],
+                Herbie: [
+                    {
+                        id: 1,
+                        name: "Gaming Bedding",
+                        category: "Home",
+                        url: "https://www.dunelm.com/product/game-over-duvet-cover-and-pillowcase-set-1000214503",
+                        emoji: "🎁",
+                        image: "bedding.webp"
+                    },
+                    {
+                        id: 2,
+                        name: "Gaming Cushion",
+                        category: "Home",
+                        url: "https://www.onlinehomeshop.com/ohs-kids-gaming-fleece-cuddle-cushion-black",
+                        emoji: "🎁",
+                        image: "cushion.jpg"
+                    },
+                    {
+                        id: 3,
+                        name: "KPOP Demon Hunters Soundtrack Vinyl",
+                        category: "Music",
+                        url: "https://www.amazon.co.uk/Demon-Hunters-Soundtrack-Netflix-VINYL/dp/B0FG888V4D/",
+                        emoji: "🎁",
+                        image: "kpop.jpg"
+                    },	
+                    {
+                        id: 4,
+                        name: "Dogman Book",
+                        category: "Books",
+                        url: "https://www.amazon.co.uk/Dog-Man-laugh-out-loud-millions-copies-selling/dp/0702345237",
+                        emoji: "🎁",
+                        image: "dogman.jpg"
+                    },	
+                    {
+                        id: 5,
+                        name: "Sports Direct Gift Card",
+                        category: "Sports",
+                        url: "https://www.sportsdirect.com/gift-cards-e-voucher-gift-card-976516#colcode=97651693",
+                        emoji: "🎁",
+                        image: "sports-direct.avif"
+                    },
+                    {
+                        id: 6,
+                        name: "Football Leggings",
+                        category: "Sports",
+                        url: "https://www.sportsdirect.com/sondico-core-baselayer-tights-juniors-428213#colcode=42821303",
+                        emoji: "🎁",
+                        image: "leggings.avif"
+                    },					
+                    {
+                        id: 7,
+                        name: "Ronaldo Calendar",
+                        category: "Home",
+                        url: "https://www.amazon.co.uk/Calendar-King-Cristiano-Christmas-Birthday/dp/B0CHPKC78T/",
+                        emoji: "🎁",
+                        image: "calendar.jpg"
+                    },	
+                    {
+                        id: 8,
+                        name: "Lush Bath Bombs",
+                        category: "Home",
+                        url: "https://www.lush.com/uk/en/c/bath-bombs",
+                        emoji: "🎁",
+                        image: "bath-bombs.webp"
+                    }					
+                ]
+            };
+
+            const wishlistItems = wishlists[activePerson];
+
+            useEffect(() => {
+                const createSnowflakes = () => {
+                    const flakes = [];
+                    for (let i = 0; i < 30; i++) {
+                        flakes.push({
+                            id: i,
+                            left: Math.random() * 100,
+                            animationDuration: 3 + Math.random() * 4,
+                            animationDelay: Math.random() * 5,
+                            fontSize: 10 + Math.random() * 15
+                        });
+                    }
+                    setSnowflakes(flakes);
+                };
+                createSnowflakes();
+
+                const playMusic = () => {
+                    if (audioRef.current) {
+                        audioRef.current.play()
+                            .then(() => {
+                                setIsMusicPlaying(true);
+                            })
+                            .catch(e => {
+                                console.log("Autoplay prevented by browser. User interaction required.");
+                            });
+                    }
+                };
+
+                playMusic();
+                const timer = setTimeout(playMusic, 100);
+                return () => clearTimeout(timer);
+            }, []);
+
+            const toggleMusic = () => {
+                if (audioRef.current) {
+                    if (isMusicPlaying) {
+                        audioRef.current.pause();
+                        setIsMusicPlaying(false);
+                    } else {
+                        audioRef.current.play()
+                            .then(() => {
+                                setIsMusicPlaying(true);
+                            })
+                            .catch(e => {
+                                console.log("Audio play failed:", e);
+                                alert("🎵 To add music: Place an MP3 file named 'christmas-music.mp3' in the same folder as this HTML file!");
+                            });
+                    }
+                }
+            };
+
+            const getCategoryColor = (category) => {
+                switch(category) {
+                    case "Fragrance": return "from-purple-500 to-pink-500";
+                    case "Music": return "from-blue-500 to-indigo-500";
+                    case "Kitchen": return "from-orange-500 to-red-500";
+                    case "Treats": return "from-amber-600 to-yellow-500";
+                    case "Body": return "from-teal-500 to-cyan-500";
+                    case "Clothing": return "from-indigo-500 to-purple-500";
+                    case "Jewellery": return "from-yellow-500 to-amber-500";
+                    case "Beauty": return "from-pink-400 to-rose-500";
+                    case "Home": return "from-emerald-500 to-green-600";
+                    case "Example": return "from-pink-500 to-rose-500";
+                    default: return "from-gray-500 to-gray-600";
+                }
+            };
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-red-900 via-green-900 to-red-900 p-8 relative overflow-hidden">
+                    <audio ref={audioRef} loop>
+                        <source src="christmas-music.mp3" type="audio/mpeg" />
+                    </audio>
+
+                    <button
+                        onClick={toggleMusic}
+                        className="fixed top-6 right-6 z-50 bg-white/90 backdrop-blur-sm rounded-full p-4 shadow-2xl hover:scale-110 transition-all duration-300 hover:bg-white"
+                        title="Toggle Christmas Music"
+                    >
+                        {isMusicPlaying ? (
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-red-600">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                            </svg>
+                        ) : (
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-gray-600">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                <line x1="23" y1="9" x2="17" y2="15"></line>
+                                <line x1="17" y1="9" x2="23" y2="15"></line>
+                            </svg>
+                        )}
+                    </button>
+
+                    {snowflakes.map(flake => (
+                        <div
+                            key={flake.id}
+                            className="snowflake"
+                            style={{
+                                left: `${flake.left}%`,
+                                top: '-20px',
+                                fontSize: `${flake.fontSize}px`,
+                                animation: `fall ${flake.animationDuration}s linear ${flake.animationDelay}s infinite`
+                            }}
+                        >
+                            ❄
+                        </div>
+                    ))}
+
+                    <div className="max-w-6xl mx-auto relative z-10">
+                        <div className="text-center mb-8 animate-bounce-gentle">
+                            <div className="inline-block bg-white/10 backdrop-blur-md rounded-full px-8 py-4 shadow-2xl">
+                                <h1 className="text-5xl md:text-6xl font-bold text-white mb-2 flex items-center gap-3 justify-center flex-wrap">
+                                    <span className="text-yellow-300 text-6xl">🎁</span>
+                                    Harris Family Christmas Lists
+                                    <span className="text-yellow-300 text-6xl">✨</span>
+                                </h1>
+                                <p className="text-xl text-green-200 font-semibold">Christmas 2025 🎄</p>
+                            </div>
+                        </div>
+
+                        <div className="flex justify-center gap-4 mb-12">
+                            <button
+                                onClick={() => setActivePerson('Dan')}
+                                className={`px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 shadow-xl hover:scale-105 ${
+                                    activePerson === 'Dan'
+                                        ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white scale-110'
+                                        : 'bg-white/80 text-gray-800 hover:bg-white'
+                                }`}
+                            >
+                                Dan 🎸
+                            </button>
+                            <button
+                                onClick={() => setActivePerson('Cat')}
+                                className={`px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 shadow-xl hover:scale-105 ${
+                                    activePerson === 'Cat'
+                                        ? 'bg-gradient-to-r from-pink-500 to-pink-700 text-white scale-110'
+                                        : 'bg-white/80 text-gray-800 hover:bg-white'
+                                }`}
+                            >
+                                Cat 💕
+                            </button>
+                            <button
+                                onClick={() => setActivePerson('Herbie')}
+                                className={`px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 shadow-xl hover:scale-105 ${
+                                    activePerson === 'Herbie'
+                                        ? 'bg-gradient-to-r from-green-500 to-green-700 text-white scale-110'
+                                        : 'bg-white/80 text-gray-800 hover:bg-white'
+                                }`}
+                            >
+                                Herbie 🎮
+                            </button>
+                        </div>
+
+                        <div className="text-center mb-8">
+                            <h2 className="text-4xl font-bold text-white">
+                                {activePerson}'s Wishlist
+                            </h2>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {wishlistItems.map((item, index) => (
+                                <div
+                                    key={item.id}
+                                    className="group relative bg-white/95 backdrop-blur-sm rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 cursor-pointer animate-pulse-glow"
+                                    style={{
+                                        animationDelay: `${index * 0.1}s`
+                                    }}
+                                    onClick={() => setSelectedItem(item.id === selectedItem ? null : item.id)}
+                                >
+                                    <div className="relative h-48 overflow-hidden">
+                                        <img 
+                                            src={item.image} 
+                                            alt={item.name}
+                                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                        />
+                                        <div className={`absolute top-4 right-4 bg-gradient-to-r ${getCategoryColor(item.category)} text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg`}>
+                                            {item.category}
+                                        </div>
+                                        <div className="absolute bottom-2 left-2 text-5xl group-hover:scale-125 transition-transform duration-300 drop-shadow-lg">
+                                            {item.emoji}
+                                        </div>
+                                    </div>
+
+                                    <div className="p-6">
+                                        <h3 className="text-lg font-bold text-gray-800 mb-3 min-h-[3rem] leading-tight">
+                                            {item.name}
+                                        </h3>
+                                        
+                                        {item.url ? (
+                                            <a
+                                                href={item.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-2 bg-gradient-to-r from-green-600 to-red-600 text-white px-4 py-2 rounded-full font-semibold hover:from-green-700 hover:to-red-700 transition-all duration-300 shadow-lg hover:shadow-xl"
+                                                onClick={(e) => e.stopPropagation()}
+                                            >
+                                                View Item 
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                                </svg>
+                                            </a>
+                                        ) : (
+                                            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-gray-400 to-gray-500 text-white px-4 py-2 rounded-full font-semibold">
+                                                No link available
+                                            </div>
+                                        )}
+                                    </div>
+
+                                    <div className="absolute bottom-2 right-2 text-yellow-400 opacity-50">⭐</div>
+                                </div>
+                            ))}
+                        </div>
+
+                        {activePerson === 'Cat' && (
+                            <div className="mt-12 text-center">
+                                <div className="inline-block bg-pink-100 border-2 border-pink-300 rounded-2xl px-6 py-4 shadow-xl">
+                                    <p className="text-pink-800 font-semibold text-xl">
+                                        Politely, no vases or body creams please 😊
+                                    </p>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<ChristmasWishlist />, document.getElementById('root'));
+    </script>
+</body>
+</html>
